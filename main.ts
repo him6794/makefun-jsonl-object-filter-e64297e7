@@ -5,6 +5,7 @@ import { join } from 'node:path';
 const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Exactly one input file per run; refuse to guess when that does not hold.
 const files = readdirSync(INPUT_DIR).filter((f) => f.endsWith('.in')).sort();
 if (files.length !== 1) throw new Error(`expected exactly one .in file, found ${files.length}`);
 const id = files[0].slice(0, -3);
