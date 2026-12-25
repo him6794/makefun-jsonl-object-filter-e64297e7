@@ -14,10 +14,16 @@ const text = readFileSync(join(INPUT_DIR, files[0]), 'utf8');
 // Split on LF only: CR stays part of the line (it is JSON whitespace, and a
 // lone CR is not a line break). The segment after a final LF is '' and is
 // dropped like every other blank line; a last line without LF is kept.
-const lines = text.split('\n');
 const kept: string[] = [];
-for (const line of lines) {
+let start = 0;
+while (start <= text.length) {
+  const nl = text.indexOf('\n', start);
+  const line = nl === -1 ? text.slice(start) : text.slice(start, nl);
+  start = nl === -1 ? text.length + 1 : nl + 1;
   if (line === '') continue;
+  let j = 0;
+  while (j < line.length && (line.charCodeAt(j) === 32 || line.charCodeAt(j) === 9 || line.charCodeAt(j) === 13)) j++;
+  if (j >= line.length || line.charCodeAt(j) !== 123) continue;
   let v: unknown;
   try { v = JSON.parse(line); } catch { continue; }
   if (v !== null && typeof v === 'object' && !Array.isArray(v)) kept.push(line);
