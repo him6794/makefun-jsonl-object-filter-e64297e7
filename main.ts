@@ -24,6 +24,9 @@ while (start <= text.length) {
   let j = 0;
   while (j < line.length && (line.charCodeAt(j) === 32 || line.charCodeAt(j) === 9 || line.charCodeAt(j) === 13)) j++;
   if (j >= line.length || line.charCodeAt(j) !== 123) continue;
+  let e = line.length - 1;
+  while (e > j && (line.charCodeAt(e) === 32 || line.charCodeAt(e) === 9 || line.charCodeAt(e) === 13)) e--;
+  if (line.charCodeAt(e) !== 125) continue;
   let v: unknown;
   try { v = JSON.parse(line); } catch { continue; }
   if (v !== null && typeof v === 'object' && !Array.isArray(v)) kept.push(line);
